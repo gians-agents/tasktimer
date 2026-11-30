@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { createSampleTasks } from "@/lib/sample-tasks";
 import {
   ensureSingleInstance,
   getAppInfo,
@@ -78,12 +77,13 @@ export function useTaskTimer() {
       await ensureSingleInstance();
       const [loaded, info] = await Promise.all([loadPersistedData(), getAppInfo()]);
       if (cancelled) return;
+      // "empty" keeps the initial empty list and default settings. Missing
+      // data must not be seeded with samples, and nothing is written until
+      // the user actually changes something.
       if (loaded.status === "ready") {
         setTasks(loaded.data.tasks);
         setSettings(loaded.data.settings ?? DEFAULT_SETTINGS);
-      } else if (loaded.status === "empty") {
-        setTasks(createSampleTasks());
-      } else {
+      } else if (loaded.status === "error") {
         persistBlockedRef.current = true;
         setStorageError(loaded.message);
         toast.error("Não foi possível carregar as tarefas salvas", {

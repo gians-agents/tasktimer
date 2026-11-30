@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- Uma instalação nova abre com a lista de tarefas vazia, em vez de tarefas de exemplo fictícias. Dados já salvos (incluindo tarefas de exemplo persistidas na alpha ou na beta) não são alterados na abertura ou na atualização.
+
 ## [0.2.0-beta.1] - 2026-11-27
 
 Primeira versão beta, com os recursos de desktop adicionados depois da `v0.1.0-alpha`.
