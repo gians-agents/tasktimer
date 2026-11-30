@@ -5,11 +5,20 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [0.2.0-beta.2] - 2026-11-30
 
 ### Corrigido
 
-- Uma instalação nova abre com a lista de tarefas vazia, em vez de tarefas de exemplo fictícias. Dados já salvos (incluindo tarefas de exemplo persistidas na alpha ou na beta) não são alterados na abertura ou na atualização.
+- Uma instalação nova abre com a lista de tarefas vazia, em vez de tarefas de exemplo fictícias. Dados já salvos (incluindo tarefas de exemplo persistidas na alpha ou na beta) não são alterados na abertura ou na atualização ([#16](https://github.com/gians-agents/tasktimer/pull/16)).
+- O workflow do GitHub Pages não tenta mais implantar a partir da tag do release (o ambiente `github-pages` só permite a `main`). Um workflow companheiro dispara o deploy na `main` quando um release é publicado ([#15](https://github.com/gians-agents/tasktimer/pull/15)).
+
+### Limitações conhecidas
+
+- Os instaladores **não são assinados**. O Windows SmartScreen pode exibir um aviso ao abrir o `.exe` ou o `.msi`.
+- No Linux, o ícone da bandeja no pacote `.deb` depende de `libayatana-appindicator3-1`. O AppImage já inclui essa biblioteca no bundle.
+- As notificações no Linux exigem um daemon no ambiente (por exemplo o da GNOME, KDE, `xfce4-notifyd` ou Dunst). Sem ele, só o toast da interface aparece quando a janela está visível.
+- Não há build para macOS neste release.
+- O instalador MSI (WiX) exige um `ProductVersion` só numérico. A versão do app é `0.2.0-beta.2`, mas o MSI continua em `0.2.0` via `bundle.windows.wix.version`. O Windows Installer compara só os três primeiros campos, então a beta.1, a beta.2 e um futuro `0.2.0` estável aparecem como a mesma versão para o MSI. Um quarto campo (por exemplo `0.2.0.2`) é aceito pelo Tauri, mas o instalador o ignora na comparação, então não distinguiria esses pacotes. Com o modelo WiX padrão do Tauri (`Product Id="*"` e `allowDowngrades` verdadeiro, o padrão), a instalação da beta.2 por cima da beta.1 deve substituir o pacote anterior mesmo com o mesmo `ProductVersion`. Isso não foi verificado com um instalador real no Windows. O instalador NSIS e os pacotes Linux usam o semver completo e atualizam normalmente.
 
 ## [0.2.0-beta.1] - 2026-11-27
 
@@ -55,5 +64,6 @@ Primeira versão publicada do TaskTimer (pré-release alpha), com o aplicativo d
 
 - Remoção das referências ao Lovable, deixando o repositório pronto para a integração com o Tauri ([#1](https://github.com/gians-agents/tasktimer/pull/1)).
 
+[0.2.0-beta.2]: https://github.com/gians-agents/tasktimer/compare/v0.2.0-beta.1...v0.2.0-beta.2
 [0.2.0-beta.1]: https://github.com/gians-agents/tasktimer/compare/v0.1.0-alpha...v0.2.0-beta.1
 [0.1.0-alpha]: https://github.com/gians-agents/tasktimer/releases/tag/v0.1.0-alpha
