@@ -1,3 +1,7 @@
+/** Fixtures used by tests (and historically shown on a first desktop run).
+ * The app no longer seeds these into missing or existing user data.
+ * IDs `sample-1`…`sample-6` mark the original demo tasks.
+ */
 import type { Task } from "@/types/task";
 
 export function createSampleTasks(): Task[] {
